@@ -458,6 +458,7 @@ struct MainWindow: View {
                     self.showSearchResults()
                 }
                 searchViewModel.fetchSuggestions()
+                searchViewModel.searchAsYouType()
             }
         )
     }

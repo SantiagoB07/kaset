@@ -278,6 +278,19 @@ final class SearchViewModel {
         }
     }
 
+    /// Searches while the user types, without hiding suggestions. Return is not reliably
+    /// delivered to the sidebar search field, so this keeps search usable without it.
+    func searchAsYouType() {
+        guard !self.query.isEmpty else { return }
+        self.searchTask?.cancel()
+        let typedQuery = self.query
+        self.searchTask = Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled, self.query == typedQuery else { return }
+            await self.performSearch()
+        }
+    }
+
     /// Performs a search immediately without debounce.
     func searchImmediately() {
         self.resultGeneration &+= 1
